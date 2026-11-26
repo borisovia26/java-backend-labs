@@ -1,0 +1,26 @@
+Female:
+ Summer Smith
+ Beth Smith
+ Abadango Cluster Princess
+ Annie
+
+Male:
+ Rick Sanchez
+ Morty Smith
+ Jerry Smith
+ Abradolf Lincler
+ Adjudicator Rick
+ Agency Director
+ Alan Rails
+ Albert Einstein
+ Alexander
+ Alien Morty
+ Alien Rick
+ Amish Cyborg
+ Antenna Morty
+ Antenna Rick
+ Ants in my Eyes Johnson
+
+unknown:
+ Alien Googah
+

@@ -1,9 +1,8 @@
-package org.example.lab1.repository;
+package com.borisovia.lab1.repository;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -27,7 +26,7 @@ public class CharacterFileRepository {
             }
         } catch (IOException e) {
             System.err.println("Ошибка чтения файла:" + e.getMessage());
-            throw new UncheckedIOException(e);
+            throw new RuntimeException(e);
         }
 
         return characters;
@@ -47,7 +46,7 @@ public class CharacterFileRepository {
                 writer.newLine();
             }
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            throw new RuntimeException(e);
         }
     }
 }

@@ -1,4 +1,4 @@
-package org.example.lab1.service;
+package com.borisovia.lab1.service;
 
 import java.util.ArrayList;
 import java.util.Hashtable;

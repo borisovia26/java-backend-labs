@@ -1,11 +1,9 @@
-package org.example.lab1;
-
-import org.example.lab1.service.GenderGrouperService;
-import org.example.lab1.repository.CharacterFileRepository;
-
+package com.borisovia.lab1;
+import com.borisovia.lab1.service.GenderGrouperService;
+import com.borisovia.lab1.repository.CharacterFileRepository;
 import java.nio.file.Path;
 import java.util.List;
-import java.io.UncheckedIOException;
+
 
 public class Main {
     public static void main(String[] args) {
@@ -24,14 +22,14 @@ public class Main {
 
                 grouper.addCharacter(name, gender);
             }
-        } catch (UncheckedIOException e) {
+        } catch (RuntimeException e) {
             System.out.println("Ошибка чтения файла: " + e.getMessage());
             return;
         }
 
         try {
             repository.writeGroups(outputPath, grouper.getGroups());
-        } catch (UncheckedIOException e) {
+        } catch (RuntimeException e) {
             System.out.println("Ошибка записи файла: " + e.getMessage());
             return;
         }

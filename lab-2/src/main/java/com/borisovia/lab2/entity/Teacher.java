@@ -1,4 +1,3 @@
-
 package com.borisovia.lab2.entity;
 
 public class Teacher {

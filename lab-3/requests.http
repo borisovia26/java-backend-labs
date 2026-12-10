@@ -1,0 +1,32 @@
+### Получить всех преподавателей
+GET http://localhost:8080/teachers
+
+### Найти преподавателя по ID
+GET http://localhost:8080/teachers/1
+
+### Найти преподавателя по имени
+GET http://localhost:8080/teachers/search?name=Ivan
+
+### Добавить преподавателя
+POST http://localhost:8080/teachers
+Content-Type: application/json
+
+{
+  "name": "Alex",
+  "experienceYears": 12
+}
+
+### Обновить преподавателя
+PUT http://localhost:8080/teachers/9
+Content-Type: application/json
+
+{
+  "name": "Alex Updated",
+  "experienceYears": 15
+}
+
+### Удалить преподавателя
+DELETE http://localhost:8080/teachers/9
+
+### Проверить обработку исключения
+GET http://localhost:8080/teachers/999999

@@ -1,15 +1,19 @@
 package controller;
 
+import app.Main;
 import entity.Teacher;
 import service.TeacherService;
 import service.TeacherNotFoundException;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import javax.sql.DataSource;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -17,19 +21,18 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@SpringBootTest(classes = Main.class)
+@AutoConfigureMockMvc
 class TeacherControllerTest {
 
+    @Autowired
     private MockMvc mockMvc;
+
+    @MockitoBean
     private TeacherService service;
 
-    @BeforeEach
-    void setUp() {
-        service = mock(TeacherService.class);
-
-        mockMvc = MockMvcBuilders
-                .standaloneSetup(new TeacherController(service))
-                .build();
-    }
+    @MockitoBean
+    private DataSource dataSource;
 
     @Test
     void findAllTest() throws Exception {

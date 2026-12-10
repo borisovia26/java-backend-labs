@@ -162,4 +162,16 @@ class TeacherServiceImplTest {
 
         verify(repository, never()).deleteById(999);
     }
+
+    @Test
+    void findAllEmptyTest() {
+        when(repository.findAll())
+                .thenReturn(List.of());
+
+        List<Teacher> result = service.findAll();
+
+        assertTrue(result.isEmpty());
+
+        verify(repository).findAll();
+    }
 }

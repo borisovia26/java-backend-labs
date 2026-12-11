@@ -2,9 +2,9 @@ package com.borisovia.lab2.entity;
 
 public class Teacher {
 
-    private int id;
-    private String name;
-    private int experienceYears;
+    private final int id;
+    private final String name;
+    private final int experienceYears;
 
     public Teacher(int id, String name, int experienceYears) {
         this.id = id;
@@ -26,9 +26,6 @@ public class Teacher {
 
     @Override
     public String toString() {
-        return "Teacher{id=" + id
-                + ", name='" + name + '\''
-                + ", experienceYears=" + experienceYears
-                + '}';
+        return "Teacher{id=" + id + ", name='" + name + '\'' + ", experienceYears=" + experienceYears + '}';
     }
 }

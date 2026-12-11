@@ -27,11 +27,27 @@ public class DatabaseConfig {
                     "Failed to load database properties", e);
         }
 
+        String url = properties.getProperty("db.url");
+        String username = properties.getProperty("db.username");
+        String password = System.getenv("DB_PASSWORD");
+
+        if (url == null || url.isBlank()) {
+            throw new IllegalStateException("Database URL is not set");
+        }
+
+        if (username == null || username.isBlank()) {
+            throw new IllegalStateException("Database username is not set");
+        }
+
+        if (password == null || password.isBlank()) {
+            throw new IllegalStateException("DB_PASSWORD is not set");
+        }
+
         HikariConfig config = new HikariConfig();
 
-        config.setJdbcUrl(properties.getProperty("db.url"));
-        config.setUsername(properties.getProperty("db.username"));
-        config.setPassword(System.getenv("DB_PASSWORD"));
+        config.setJdbcUrl(url);
+        config.setUsername(username);
+        config.setPassword(password);
         config.setMaximumPoolSize(5);
 
         return new HikariDataSource(config);

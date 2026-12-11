@@ -1,16 +1,13 @@
 package com.borisovia.lab2;
 
 import com.borisovia.lab2.config.DatabaseConfig;
+import com.borisovia.lab2.config.DatabaseMigration;
 import com.borisovia.lab2.entity.Teacher;
 import com.borisovia.lab2.repository.JdbcTeacherRepository;
 import com.borisovia.lab2.repository.TeacherRepository;
 import com.zaxxer.hikari.HikariDataSource;
-import org.flywaydb.core.Flyway;
-import org.flywaydb.core.api.FlywayException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import javax.sql.DataSource;
 
 public class Main {
 
@@ -19,19 +16,11 @@ public class Main {
     public static void main(String[] args) {
         try (HikariDataSource dataSource = DatabaseConfig.createDataSource()) {
 
-            migrateDatabase(dataSource);
+            DatabaseMigration.migrate(dataSource);
 
             TeacherRepository repository = new JdbcTeacherRepository(dataSource);
 
             demonstrateRepository(repository);
-        }
-    }
-
-    private static void migrateDatabase(DataSource dataSource) {
-        try {
-            Flyway.configure().dataSource(dataSource).load().migrate();
-        } catch (FlywayException e) {
-            throw new IllegalStateException("Failed to migrate database", e);
         }
     }
 

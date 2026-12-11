@@ -1,6 +1,8 @@
 package com.borisovia.lab2.repository;
 
 import com.borisovia.lab2.entity.Teacher;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -11,6 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class JdbcTeacherRepository implements TeacherRepository {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(JdbcTeacherRepository.class);
 
     private final DataSource dataSource;
 
@@ -40,6 +44,7 @@ public class JdbcTeacherRepository implements TeacherRepository {
             }
 
         } catch (SQLException e) {
+            LOGGER.error("Failed to save teacher", e);
             throw new RepositoryException("Failed to save teacher", e);
         }
     }
@@ -65,6 +70,7 @@ public class JdbcTeacherRepository implements TeacherRepository {
             }
 
         } catch (SQLException e) {
+            LOGGER.error("Failed to find teacher by ID", e);
             throw new RepositoryException("Failed to find teacher by ID", e);
         }
     }
@@ -92,6 +98,7 @@ public class JdbcTeacherRepository implements TeacherRepository {
             }
 
         } catch (SQLException e) {
+            LOGGER.error("Failed to find teacher by name", e);
             throw new RepositoryException("Failed to find teacher by name", e);
         }
     }
@@ -115,6 +122,7 @@ public class JdbcTeacherRepository implements TeacherRepository {
             return teachers;
 
         } catch (SQLException e) {
+            LOGGER.error("Failed to find all teachers", e);
             throw new RepositoryException("Failed to find all teachers", e);
         }
     }
@@ -136,6 +144,7 @@ public class JdbcTeacherRepository implements TeacherRepository {
             return statement.executeUpdate() > 0;
 
         } catch (SQLException e) {
+            LOGGER.error("Failed to update teacher", e);
             throw new RepositoryException("Failed to update teacher", e);
         }
     }
@@ -153,6 +162,7 @@ public class JdbcTeacherRepository implements TeacherRepository {
             statement.executeUpdate();
 
         } catch (SQLException e) {
+            LOGGER.error("Failed to delete teacher", e);
             throw new RepositoryException("Failed to delete teacher", e);
         }
     }
